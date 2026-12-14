@@ -1,0 +1,11 @@
+# Add to your existing apps.yaml (do not replace it).
+hik_door:
+  module: hik_door
+  class: HikDoor
+  host: 192.168.1.50                       # IP address of the door station
+  user: !secret hik_user                   # a user on the door station (admin or operator)
+  password: !secret hik_password
+  door_sensor: binary_sensor.front_door    # door contact: "on" = open; may also be a list
+  open_button: input_button.open_front_door   # optional: opens the lock relay when pressed
+  relay: 1                                 # lock relay of the station (1 or 2)
+  hangup_cmd: hangUp                       # if the station refuses it, try: reject
