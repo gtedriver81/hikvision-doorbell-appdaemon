@@ -28,7 +28,7 @@ Integration nötig.
 ## Installation
 
 1. [`apps/hik_door.py`](apps/hik_door.py) in den AppDaemon-Ordner `apps` kopieren
-   (beim Add-on: `/addon_configs/a0d7b954_appdaemon/apps/`).
+   (bei der AppDaemon-App: `/addon_configs/a0d7b954_appdaemon/apps/`, in der App „Terminal & SSH“ seit Home Assistant 2026 `/app_configs/…`).
 2. Den Block aus [`apps/apps.yaml.example`](apps/apps.yaml.example) in die eigene `apps.yaml` einfügen und anpassen.
 3. Zugangsdaten in die `secrets.yaml` von AppDaemon (neben `appdaemon.yaml`):
 
@@ -74,7 +74,7 @@ curl --digest -u admin:PASSWORT -X PUT -H 'Content-Type: application/json' \
 
 | Log | Bedeutung |
 |---|---|
-| `HTTP 401` | Benutzer oder Passwort falsch |
+| `HTTP 401` | Benutzer oder Passwort falsch. Vor v1.0.1 auch bei jedem Befehl, der mehr als ~45 s nach dem vorigen kam (wiederverwendete Digest-Nonce): `hik_door.py` aktualisieren |
 | `HTTP 400` / `notSupport` beim Auflegen | `hangup_cmd: reject` setzen |
 | `failed: … timed out` | falsche IP, oder die Station ist von Home Assistant aus nicht erreichbar |
 | nichts passiert beim Öffnen | prüfen, ob der Türkontakt wirklich von `off` auf `on` wechselt |

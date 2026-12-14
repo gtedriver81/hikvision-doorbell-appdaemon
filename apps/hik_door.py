@@ -25,7 +25,9 @@ class HikDoor(Hass):
                 return
 
         self._base = f"http://{self.args['host']}"
-        self._auth = HTTPDigestAuth(self.args["user"], self.args["password"])
+        # Keep the credentials, not an HTTPDigestAuth object: the station drops a digest
+        # nonce after less than 45 s, and a reused HTTPDigestAuth sends the old one -> 401.
+        self._user, self._pw = self.args["user"], self.args["password"]
         self._relay = int(self.args.get("relay", 1))
         self._hangup_cmd = self.args.get("hangup_cmd", "hangUp")
 
@@ -63,7 +65,8 @@ class HikDoor(Hass):
 
     def _put(self, path, label, **kwargs):
         try:
-            r = requests.put(self._base + path, auth=self._auth, timeout=5, **kwargs)
+            # log in fresh every time (new nonce)
+            r = requests.put(self._base + path, auth=HTTPDigestAuth(self._user, self._pw), timeout=5, **kwargs)
             level = "INFO" if r.ok else "WARNING"
             self.log(f"{label}: HTTP {r.status_code} {r.text[:200].strip()}", level=level)
         except requests.RequestException as e:

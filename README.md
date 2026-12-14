@@ -29,7 +29,7 @@ integration needed.
 ## Installation
 
 1. Copy [`apps/hik_door.py`](apps/hik_door.py) into the AppDaemon apps folder
-   (with the add-on: `/addon_configs/a0d7b954_appdaemon/apps/`).
+   (with the AppDaemon app: `/addon_configs/a0d7b954_appdaemon/apps/`, called `/app_configs/…` in the Terminal & SSH app since Home Assistant 2026).
 2. Add the block from [`apps/apps.yaml.example`](apps/apps.yaml.example) to your `apps.yaml` and adjust it.
 3. Put the credentials into AppDaemon's `secrets.yaml` (next to `appdaemon.yaml`):
 
@@ -75,7 +75,7 @@ curl --digest -u admin:PASSWORD -X PUT -H 'Content-Type: application/json' \
 
 | Log | Meaning |
 |---|---|
-| `HTTP 401` | wrong user or password |
+| `HTTP 401` | wrong user or password. Before v1.0.1 also every command more than ~45 s after the previous one (reused digest nonce): update `hik_door.py` |
 | `HTTP 400` / `notSupport` for the hang-up | set `hangup_cmd: reject` |
 | `failed: … timed out` | wrong IP, or the station is not reachable from Home Assistant |
 | nothing when the door opens | check that the door sensor really goes from `off` to `on` |
